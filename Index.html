@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasa Teknisi Muda - Solusi Teknologi untuk Semua</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        
+        /* Navigasi */
+        nav {
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin: 0 1rem;
+        }
+        
+        nav ul li a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #667eea;
+        }
+        
+        /* Section umum */
+        section {
+            padding: 4rem 0;
+        }
+        
+        section:nth-child(even) {
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .card-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .price small {
+            font-size: 0.9rem;
+            color: #666;
+            font-weight: normal;
+        }
+        
+        .features-list {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        
+        .features-list li {
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .features-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .features-list li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Tabel harga */
+        .pricing-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .pricing-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+        
+        .pricing-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .pricing-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .pricing-table tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        /* Paket bundling */
+        .bundle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .bundle-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .bundle-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+        }
+        
+        .bundle-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .bundle-price {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+            margin: 1rem 0;
+        }
+        
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1rem;
+        }
+        
+        .save-badge {
+            background: #28a745;
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Cara Order */
+        .order-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1rem;
+        }
+        
+        /* Form order */
+        .order-form {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        
+        /* Testimoni */
+        .testimoni-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .testimoni-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .testimoni-card:before {
+            content: """;
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 5rem;
+            color: #667eea;
+            opacity: 0.3;
+        }
+        
+        .testimoni-author {
+            margin-top: 1rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        /* Kontak */
+        .contact-info {
+            text-align: center;
+            margin: 2rem 0;
+        }
+        
+        .contact-methods {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .contact-method {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+        
+        /* Responsif */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul li {
+                margin: 0.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Catatan penting */
+        .note-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+        
+        .note-box h4 {
+            color: #856404;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <h1>🔧 JASA TEKNISI MUDA</h1>
+            <p>Solusi Teknologi untuk Semua Kebutuhanmu - Harga Ramah Anak Sekolah!</p>
+            <p style="margin-top: 1rem;">⭐ Siswa SMK TKJ siap membantu ⭐</p>
+        </div>
+    </header>
+    
+    <!-- Navigasi -->
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#layanan">Layanan</a></li>
+                <li><a href="#harga">Harga</a></li>
+                <li><a href="#paket">Paket Hemat</a></li>
+                <li><a href="#order">Cara Order</a></li>
+                <li><a href="#testimoni">Testimoni</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Beranda -->
+    <section id="beranda">
+        <div class="container">
+            <div class="section-title">
+                <h2>Selamat Datang di Jasa Teknisi Muda</h2>
+                <p>Saya siswa SMK TKJ yang siap membantu masalah teknologi kamu. Dengan harga murah meriah dan kualitas terjamin!</p>
+            </div>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>✅ Harga Murah</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Harga khusus pelajar dan umum. Lebih murah dari tempat servis manapun!</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>✅ Cepat & Teliti</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Proses cepat, hasil rapi, dan garansi untuk setiap jasa.</p>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <h3>✅ Ramah & Jujur</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Saya akan selalu jujur kalau ada yang belum bisa saya kerjakan.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="note-box">
+                <h4>📌 Catatan Penting:</h4>
+                <p>Saya belum punya HP sendiri. Untuk order, silakan hubungi lewat cara yang sudah disediakan di bagian <a href="#order">Cara Order</a>. Terima kasih atas pengertiannya!</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Layanan -->
+    <section id="layanan">
+        <div class="container">
+            <div class="section-title">
+                <h2>Layanan Kami</h2>
+                <p>Berbagai jasa teknologi siap membantu kebutuhanmu</p>
+            </div>
+            
+            <div class="cards-grid">
+                <!-- Install Ulang -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>💻 Install Ulang</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="price">Mulai Rp75.000</p>
+                        <ul class="features-list">
+                            <li>Windows 10/11 - Rp75.000</li>
+                            <li>Linux Ubuntu/Debian - Rp100.000</li>
+                            <li>Linux Kali Linux - Rp150.000</li>
+                            <li>Include driver + setting dasar</li>
+                            <li>Garansi 7 hari</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Jasa PPT -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>📊 Jasa PPT</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="price">Mulai Rp20.000</p>
+                        <ul class="features-list">
+                            <li>Sederhana (SD/SMP) - Rp20.000</li>
+                            <li>Menengah (SMA/SMK) - Rp40.000</li>
+                            <li>Kompleks (Kuliah) - Rp75.000</li>
+                            <li>Premium (Company) - Rp150.000</li>
+                            <li>Revisi 1x gratis</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <!-- Rakit PC -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>🖥️ Rakit PC</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="price">Mulai Rp125.000</p>
+                        <ul class="features-list">
+                            <li>PC Standar - Rp125.000</li>
+                            <li>PC Gaming - Rp200.000</li>
+                            <li>PC Workstation - Rp175.000 *</li>
+                            <li>Include OS + driver</li>
+                            <li>Cable management rapi</li>
+                        </ul>
+                        <p><small>*Tanpa RAID (saya belum bisa, tapi PC tetap optimal untuk editing)</small></p>
+                    </div>
+                </div>
+                
+                <!-- Setting Jaringan -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>📶 Setting Jaringan</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="price">Mulai Rp75.000</p>
+                        <ul class="features-list">
+                            <li>Setting 1 AP Rumahan - Rp75.000</li>
+                            <li>Setting 2-3 AP Mesh - Rp200.000</li>
+                            <li>Setting WiFi Kantor - Rp350.000</li>
+                            <li>Setting MikroTik - Rp200.000</li>
+                            <li>Pasang kabel LAN - Rp50.000/titik</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Tabel Harga Lengkap -->
+    <section id="harga">
+        <div class="container">
+            <div class="section-title">
+                <h2>💎 Daftar Harga Lengkap</h2>
+                <p>Semua harga sudah include jasa terbaik dari teknisi muda</p>
+            </div>
+            
+            <table class="pricing-table">
+                <thead>
+                    <tr>
+                        <th>Jenis Jasa</th>
+                        <th>Harga</th>
+                        <th>Keterangan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>INSTALL ULANG</strong></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Windows 10/11</td>
+                        <td>Rp75.000</td>
+                        <td>Include driver + setting dasar</td>
+                    </tr>
+                    <tr>
+                        <td>Linux Ubuntu/Debian</td>
+                        <td>Rp100.000</td>
+                        <td>Include setting dual boot</td>
+                    </tr>
+                    <tr>
+                        <td>Linux Kali Linux</td>
+                        <td>Rp150.000</td>
+                        <td>Khusus belajar ethical hacking</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><strong>JASA PPT</strong></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Sederhana (SD/SMP)</td>
+                        <td>Rp20.000</td>
+                        <td>5-10 slide, teks + gambar</td>
+                    </tr>
+                    <tr>
+                        <td>Menengah (SMA/SMK)</td>
+                        <td>Rp40.000</td>
+                        <td>10-15 slide + animasi</td>
+                    </tr>
+                    <tr>
+                        <td>Kompleks (Kuliah)</td>
+                        <td>Rp75.000</td>
+                        <td>15-20 slide + grafik/data</td>
+                    </tr>
+                    <tr>
+                        <td>Premium (Company Profile)</td>
+                        <td>Rp150.000</td>
+                        <td>Full animasi + infografis</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><strong>RAKIT PC</strong></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>PC Standar (Kantor/Sekolah)</td>
+                        <td>Rp125.000</td>
+                        <td>Rakit + OS + driver</td>
+                    </tr>
+                    <tr>
+                        <td>PC Gaming/Multimedia</td>
+                        <td>Rp200.000</td>
+                        <td>Rakit + cable management + setting BIOS</td>
+                    </tr>
+                    <tr>
+                        <td>PC Workstation/Editing</td>
+                        <td>Rp175.000</td>
+                        <td>Rakit + OS + driver + setting optimal editing *Tanpa RAID</td>
+                    </tr>
+                    
+                    <tr>
+                        <td><strong>SETTING JARINGAN</strong></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                    <tr>
+                        <td>Setting 1 AP Rumahan</td>
+                        <td>Rp75.000</td>
+                        <td>Setting WiFi, ganti password</td>
+                    </tr>
+                    <tr>
+                        <td>Setting 2-3 AP Mesh</td>
+                        <td>Rp200.000</td>
+                        <td>Setting biar seluruh rumah dapet sinyal</td>
+                    </tr>
+                    <tr>
+                        <td>Setting WiFi Kantor (max 4 AP)</td>
+                        <td>Rp350.000</td>
+                        <td>Setting jaringan luas</td>
+                    </tr>
+                    <tr>
+                        <td>Setting MikroTik Dasar</td>
+                        <td>Rp200.000</td>
+                        <td>Setting hotspot, bandwidth management</td>
+                    </tr>
+                    <tr>
+                        <td>Pasang Kabel LAN per titik</td>
+                        <td>Rp50.000</td>
+                        <td>Termasuk kabel + konektor</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="note-box">
+                <h4>📌 Catatan untuk PC Workstation:</h4>
+                <p>Saya belum bisa setting RAID karena belum diajarkan di sekolah. Tapi untuk PC editing standar, tanpa RAID sudah cukup optimal kok! Saya akan selalu jujur tentang kemampuan saya.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Paket Bundling -->
+    <section id="paket">
+        <div class="container">
+            <div class="section-title">
+                <h2>🎁 PAKET HEMAT (BUNDLING)</h2>
+                <p>Beli lebih dari satu jasa, dapat harga spesial!</p>
+            </div>
+            
+            <div class="bundle-grid">
+                <!-- Paket 1 -->
+                <div class="bundle-card">
+                    <h3>💻 Laptop Kinclong</h3>
+                    <div class="save-badge">HEMAT Rp30.000</div>
+                    <div class="bundle-price">Rp120.000</div>
+                    <div class="original-price">Rp150.000</div>
+                    <p>Include:</p>
+                    <ul class="features-list" style="text-align: left;">
+                        <li>Install ulang</li>
+                        <li>Bersihin debu</li>
+                        <li>Setting biar cepat</li>
+                    </ul>
+                </div>
+                
+                <!-- Paket 2 -->
+                <div class="bundle-card">
+                    <h3>📚 Student Super</h3>
+                    <div class="save-badge">HEMAT Rp25.000</div>
+                    <div class="bundle-price">Rp130.000</div>
+                    <div class="original-price">Rp155.000</div>
+                    <p>Include:</p>
+                    <ul class="features-list" style="text-align: left;">
+                        <li>Install ulang</li>
+                        <li>Joki PPT 2 tugas</li>
+                    </ul>
+                </div>
+                
+                <!-- Paket 3 -->
+                <div class="bundle-card">
+                    <h3>🎮 Gaming Setup</h3>
+                    <div class="save-badge">HEMAT Rp35.000</div>
+                    <div class="bundle-price">Rp240.000</div>
+                    <div class="original-price">Rp275.000</div>
+                    <p>Include:</p>
+                    <ul class="features-list" style="text-align: left;">
+                        <li>Rakit PC gaming</li>
+                        <li>Setting WiFi</li>
+                    </ul>
+                </div>
+                
+                <!-- Paket 4 -->
+                <div class="bundle-card">
+                    <h3>🏢 Kantor Siap Online</h3>
+                    <div class="save-badge">HEMAT Rp75.000</div>
+                    <div class="bundle-price">Rp525.000</div>
+                    <div class="original-price">Rp600.000</div>
+                    <p>Include:</p>
+                    <ul class="features-list" style="text-align: left;">
+                        <li>Rakit 2 PC standar</li>
+                        <li>Setting WiFi kantor</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Cara Order -->
+    <section id="order">
+        <div class="container">
+            <div class="section-title">
+                <h2>📞 CARA ORDER</h2>
+                <p>Karena saya belum punya HP, berikut cara menghubungi saya:</p>
+            </div>
+            
+            <div class="order-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Temu Langsung di Sekolah</h3>
+                    <p>Cari [Nama Kamu] - Kelas [Kelas Kamu] - Jurusan TKJ</p>
+                    <p>Biasanya istirahat di kantin / lab TKJ</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Titip Pesan Lewat Teman</h3>
+                    <p>Hubungi teman saya yang bantu promosi:</p>
+                    <p><strong>[Nama Teman]</strong> - Kelas [Kelas Teman]</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Datang Langsung ke Rumah</h3>
+                    <p>Alamat: [Alamat rumah kamu]</p>
+                    <p>Sebaiknya janjian dulu biar ketemu</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Via WhatsApp Teman</h3>
+                    <p>[Nama Teman] - WA: [Nomor HP Teman]</p>
+                    <p>(Khusus order mendesak)</p>
+                </div>
+            </div>
+            
+            <!-- Form Order Sederhana -->
+            <div class="order-form">
+                <h3 style="text-align: center; margin-bottom: 1.5rem;">📝 FORM ORDER</h3>
+                <p style="text-align: center; margin-bottom: 1.5rem;">Isi data di bawah ini, lalu serahkan ke saya atau teman saya!</p>
+                
+                <form>
+                    <div class="form-group">
+                        <label>Nama Lengkap:</label>
+                        <input type="text" placeholder="Contoh: Andi Saputra">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Kelas/Kontak:</label>
+                        <input type="text" placeholder="Contoh: XII TKJ / 0812xxxx">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Jasa yang Diinginkan:</label>
+                        <select>
+                            <option>Pilih jasa...</option>
+                            <option>Install Windows</option>
+                            <option>Install Linux</option>
+                            <option>Install Kali Linux</option>
+                            <option>Jasa PPT</option>
+                            <option>Rakit PC</option>
+                            <option>Setting WiFi</option>
+                            <option>Setting MikroTik</option>
+                            <option>Paket Bundling</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Spesifikasi/Catatan Tambahan:</label>
+                        <textarea placeholder="Contoh: Laptop Acer Aspire 3, RAM 4GB, minta dibackup data dulu"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Deadline/Kapan Selesai:</label>
+                        <input type="text" placeholder="Contoh: 3 hari lagi, Sabtu ini">
+                    </div>
+                    
+                    <button type="button" class="btn" onclick="alert('Untuk order, silakan serahkan form ini langsung ke saya atau teman saya! Terima kasih!')">KIRIM ORDERAN</button>
+                </form>
+                <p style="text-align: center; margin-top: 1rem; font-size: 0.9rem; color: #666;">*Form ini hanya preview. Serahkan ke saya langsung untuk order.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimoni -->
+    <section id="testimoni">
+        <div class="container">
+            <div class="section-title">
+                <h2>⭐ TESTIMONI CUSTOMER</h2>
+                <p>Apa kata mereka yang sudah pakai jasa saya?</p>
+            </div>
+            
+            <div class="testimoni-grid">
+                <div class="testimoni-card">
+                    <p>"Mantap! Laptop saya yang lemot jadi kenceng lagi. Harganya murah meriah."</p>
+                    <div class="testimoni-author">— Andi, Teman Sekelas</div>
+                </div>
+                
+                <div class="testimoni-card">
+                    <p>"PPT tugas kelar cepet, desainnya keren lagi. Recommended!"</p>
+                    <div class="testimoni-author">— Rina, Adik Kelas</div>
+                </div>
+                
+                <div class="testimoni-card">
+                    <p>"Makasih udah bantu setting WiFi kosan. Sekarang sinyalnya merata semua kamar."</p>
+                    <div class="testimoni-author">— Pak Budi, Pemilik Kos</div>
+                </div>
+            </div>
+            
+            <p style="text-align: center; margin-top: 2rem; color: #666;">(Testimoni akan diisi setelah dapat customer pertama)</p>
+        </div>
+    </section>
+    
+    <!-- Kontak -->
+    <section id="kontak">
+        <div class="container">
+            <div class="section-title">
+                <h2>📱 HUBUNGI SAYA</h2>
+                <p>Jangan ragu untuk bertanya atau order!</p>
+            </div>
+            
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <h3>📍 Temu Langsung</h3>
+                    <p>[Nama Kamu]</p>
+                    <p>Kelas [Kelas Kamu] - TKJ</p>
+                    <p>Sekolah [Nama Sekolah]</p>
+                </div>
+                
+                <div class="contact-method">
+                    <h3>📧 Lewat Teman</h3>
+                    <p>Teman: [Nama Teman]</p>
+                    <p>Kelas: [Kelas Teman]</p>
+                    <p>WA: [Nomor HP Teman]</p>
+                </div>
+                
+                <div class="contact-method">
+                    <h3>🏠 Alamat Rumah</h3>
+                    <p>[Alamat lengkap]</p>
+                    <p>Janjian dulu ya biar ketemu!</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem;">
+                <p style="font-size: 1.2rem;">💬 "Orang sukses bukan yang paling pintar, tapi yang paling berani mulai dan paling kuat bertahan."</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>🔧 JASA TEKNISI MUDA - Solusi Teknologi untuk Semua</p>
+            <p>Siswa SMK TKJ siap membantu | Harga Ramah Anak Sekolah</p>
+            <p style="margin-top: 1rem; font-size: 0.9rem; opacity: 0.8;">© 2026 Jasa Teknisi Muda. Semua harga dapat berubah sesuai kesepakatan.</p>
+        </div>
+    </footer>
+    
+    <!-- Smooth Scroll -->
+    <script>
+        // Smooth scroll untuk navigasi
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if(target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
